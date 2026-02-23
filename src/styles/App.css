@@ -1,0 +1,62 @@
+package src/styles/App.css
+/* Utility classes for UI centering while preserving default material styling unless overridden by a global theme. */
+.app-bar {
+  background-color: #f5f5f5;
+  padding: 0 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 64px;
+  box-sizing: border-box;
+}
+.centered-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+package src/components/LoginScreen.jsx
+import React from 'react';
+import '../styles/App.css';
+function LoginScreen() {
+  return (
+    <main className="centered-content">
+      <div className="app-bar">Login</div>
+      {/* Add login form elements here */}
+    </main>
+  );
+}
+export default LoginScreen;
+
+package src/components/HomeScreen.jsx
+import React from 'react';
+import '../styles/App.css';
+function HomeScreen() {
+  return (
+    <main className="centered-content">
+      <div className="app-bar">Home</div>
+      {/* Add home screen content here */}
+    </main>
+  );
+}
+export default HomeScreen;
+
+package src/App.jsx
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import LoginScreen from './components/LoginScreen';
+import HomeScreen from './components/HomeScreen';
+import './styles/App.css';
+function App() {
+  return (
+    <Router>
+      <Routes>
+        <Route path="/" element={<LoginScreen />} />
+        <Route path="/home" element={<HomeScreen />} />
+      </Routes>
+    </Router>
+  );
+}
+export default App;
